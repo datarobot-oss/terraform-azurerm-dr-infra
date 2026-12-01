@@ -81,6 +81,15 @@ resource "azurerm_private_dns_zone" "private" {
   tags                = var.tags
 }
 
+resource "azurerm_private_dns_zone_virtual_network_link" "private" {
+  count = length(azurerm_private_dns_zone.private) > 0 && (var.existing_vnet_name != null || var.create_network) ? 1 : 0
+
+  name                = coalesce(var.private_dns_zone_vnet_link_name, "${var.name}-private-dns")
+  private_dns_zone_id = azurerm_private_dns_zone.private[0].id
+  virtual_network_id  = local.vnet_id
+  tags                = var.tags
+}
+
 
 ################################################################################
 # Storage

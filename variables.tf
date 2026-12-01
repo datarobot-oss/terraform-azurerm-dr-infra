@@ -85,6 +85,12 @@ variable "create_dns_zones" {
   default     = true
 }
 
+variable "private_dns_zone_vnet_link_name" {
+  description = "Name of the virtual network link between the private DNS zone and the VNet. Defaults to <name>-private-dns. Set it to the existing link name when migrating to avoid recreating the link."
+  type        = string
+  default     = null
+}
+
 
 ################################################################################
 # Storage
